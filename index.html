@@ -166,7 +166,12 @@ const TAILS=[
  {k:'CT',n:'Crowntail',base:40000,w:20,R:36,sp:82,dor:17,an:16,r:u=>.72+.28*Math.abs(Math.cos(u*Math.PI*6.5))},
  {k:'DT',n:'Double Tail',base:55000,w:14,R:35,sp:86,dor:22,an:16,r:u=>.42+.58*Math.abs(Math.sin(u*Math.PI*.95))},
  {k:'VT',n:'Veiltail',base:25000,w:14,R:40,sp:58,dr:-28,dor:16,an:18,r:u=>.62+.42*(1-u)/2},
- {k:'GT',n:'Giant',base:90000,w:4,R:20,sp:58,dor:10,an:9,r:u=>.82+.18*Math.cos(u*1.4)}];
+ {k:'GT',n:'Giant',base:90000,w:4,R:20,sp:58,dor:10,an:9,r:u=>.82+.18*Math.cos(u*1.4)},
+ {k:'HP',n:'Halfmoon Plakat',base:70000,w:12,R:23,sp:94,dor:11,an:10,r:u=>.9+.1*Math.cos(u*1.2)},
+ {k:'RT',n:'Rosetail',base:85000,w:5,R:41,sp:102,dor:20,an:17,r:u=>.88+.12*Math.abs(Math.sin(u*Math.PI*9))},
+ {k:'SD',n:'Spadetail',base:30000,w:10,R:42,sp:42,dor:15,an:15,r:u=>.42+.58*Math.pow(1-Math.abs(u),1.3)},
+ {k:'DE',n:'Delta',base:35000,w:12,R:34,sp:70,dor:16,an:15,r:u=>.93+.07*Math.cos(u*2)},
+ {k:'CB',n:'Combtail',base:45000,w:9,R:35,sp:84,dor:17,an:16,r:u=>.84+.16*Math.abs(Math.cos(u*Math.PI*6.5))}];
 const PATS=[
  {k:'red',n:'Merah Solid',r:0,body:'#b3122a',fin:'#d61f3a',edge:'#ff4a62',fx:'solid'},
  {k:'blue',n:'Biru Royal',r:0,body:'#1d3fa8',fin:'#2f63e0',edge:'#6f9bff',fx:'solid'},
@@ -181,11 +186,21 @@ const PATS=[
  {k:'samurai',n:'Black Samurai',r:3,body:'#121216',fin:'#16161b',edge:'#4a5260',fx:'samurai'},
  {k:'avatar',n:'Avatar Gold',r:3,body:'#c9a227',fin:'#4a8a4e',edge:'#7fd0a0',fx:'metal'},
  {k:'galaxy',n:'Galaxy Koi',r:4,body:'#24245c',fin:'#d63a36',edge:'#3b4fc0',fx:'galaxy'},
- {k:'dragon',n:'Red Dragon',r:4,body:'#b01d25',fin:'#cf2a33',edge:'#ff6a6a',fx:'dragon'}];
+ {k:'dragon',n:'Red Dragon',r:4,body:'#b01d25',fin:'#cf2a33',edge:'#ff6a6a',fx:'dragon'},
+ {k:'turq',n:'Turquoise',r:1,body:'#13958f',fin:'#1fb9ad',edge:'#8ff0e0',fx:'metal'},
+ {k:'orange',n:'Oranye Mandarin',r:1,body:'#e0661a',fin:'#f27f22',edge:'#ffb35c',fx:'solid'},
+ {k:'cello',n:'Cellophane',r:1,body:'#efd3cb',fin:'#f3e7e2',edge:'#ffffff',fx:'sheen',alpha:.62},
+ {k:'lavender',n:'Lavender',r:2,body:'#8f7cc4',fin:'#b9a8e6',edge:'#efe8ff',fx:'sheen'},
+ {k:'butterfly',n:'Butterfly',r:2,body:'#1f47b0',fin:'#2c63e0',edge:'#fbfbf6',fx:'solid',band:1},
+ {k:'fancy',n:'Fancy Multicolor',r:2,body:'#c4472f',fin:'#3a6fd8',edge:'#f2c94c',fx:'marble',cols:['#f2c94c','#3a6fd8','#1b1b22','#e9e3da']},
+ {k:'orchid',n:'Black Orchid',r:3,body:'#1b1630',fin:'#241d3d',edge:'#7a6cff',fx:'samurai',band:1},
+ {k:'hellboy',n:'Hellboy',r:3,body:'#c4141f',fin:'#d11a26',edge:'#ff5a3c',fx:'mask'},
+ {k:'candy',n:'Candy Koi',r:3,body:'#f4f1ea',fin:'#f6f2ec',edge:'#f6f2ec',fx:'koi',cols:['#e23b2e','#2f62d6','#f2c230','#1b1b20']},
+ {k:'alien',n:'Alien Green',r:4,body:'#163229',fin:'#1f7f68',edge:'#7de0b8',fx:'alien'}];
 const TL={},PT={};TAILS.forEach(t=>TL[t.k]=t);PATS.forEach(p=>PT[p.k]=p);
 const RAR=['Biasa','Lumayan','Langka','Epik','Legenda'],RMUL=[1,1.8,3.5,7,15];
-const RECIPE={'black|red':'samurai','blue|yellow':'mustard','red|white':'koi','koi|nemo':'galaxy','copper|red':'dragon','marble|red':'koi','copper|yellow':'avatar','black|white':'marble','red|yellow':'nemo','galaxy|samurai':'dragon','black|copper':'samurai','blue|red':'marble'};
-const HINTS=['Merah dan hitam kadang melahirkan anak berzirah perak.','Biru bertemu kuning, siripnya bisa berkilau seperti gas mustard.','Merah yang dikawinkan dengan putih atau marble bisa memunculkan Koi.','Koi dengan Nemo: pernah ada yang lahir bertabur bintang.','Darah copper di tubuh merah bisa membangunkan naga.','Copper dan kuning bisa menghasilkan sisik emas.'];
+const RECIPE={'blue|white':'butterfly','black|blue':'orchid','koi|marble':'candy','galaxy|turq':'alien','red|samurai':'hellboy','marble|yellow':'fancy','red|turq':'lavender','orange|white':'cello','copper|blue':'turq','black|red':'samurai','blue|yellow':'mustard','red|white':'koi','koi|nemo':'galaxy','copper|red':'dragon','marble|red':'koi','copper|yellow':'avatar','black|white':'marble','red|yellow':'nemo','galaxy|samurai':'dragon','black|copper':'samurai','blue|red':'marble'};
+const HINTS=['Biru dengan putih bisa melahirkan sayap kupu-kupu.','Galaxy yang dikawinkan dengan turquoise konon menghasilkan makhluk dari luar angkasa.','Samurai berdarah merah: penjaga neraka bertopeng gelap.','Koi bertemu marble, lahirlah permen warna-warni.','Merah dan hitam kadang melahirkan anak berzirah perak.','Biru bertemu kuning, siripnya bisa berkilau seperti gas mustard.','Merah yang dikawinkan dengan putih atau marble bisa memunculkan Koi.','Koi dengan Nemo: pernah ada yang lahir bertabur bintang.','Darah copper di tubuh merah bisa membangunkan naga.','Copper dan kuning bisa menghasilkan sisik emas.'];
 const NAMES=['Raja','Bara','Ombak','Senja','Garuda','Kilat','Mutiara','Badai','Jagoan','Permata','Komet','Bayu','Sakti','Lintang','Api','Embun','Kenari','Tirta','Arjuna','Dewi','Rembulan','Pelangi','Gatot','Srikandi','Mentari','Bimo','Kencana','Nala','Petir','Cempaka'];
 const FOOD={pelet:{n:'Pelet',full:40,hp:0,color:0},cacing:{n:'Cacing sutra',full:60,hp:5,color:1},kutu:{n:'Kutu air',full:30,hp:2,color:3}};
 const SHOP=[{k:'pelet',n:'Pelet apung',q:30,p:15000,d:'Makanan harian, kenyang +40.'},{k:'cacing',n:'Cacing sutra',q:10,p:12000,d:'Kenyang +60, kesehatan +5.'},{k:'kutu',n:'Kutu air',q:10,p:8000,d:'Warna +3. Wajib untuk burayak.'},{k:'ketapang',n:'Daun ketapang',q:5,p:5000,d:'Kesehatan +8, warna +6, air membaik. Kadang menyembuhkan.'},{k:'obat',n:'Obat biru',q:1,p:15000,d:'Menyembuhkan white spot (90%).'}];
@@ -214,15 +229,15 @@ function child(a,b){let tail=a.tail===b.tail?(Math.random()<.92?a.tail:pick(TAIL
 /* ---------- drawing ---------- */
 function scales(c,col,fill,x0=-24){c.fillStyle=c.strokeStyle=col;c.lineWidth=.7;for(let y=-12,j=0;y<13;y+=3.2,j++)for(let x=x0;x<33;x+=3.6){c.beginPath();c.arc(x+(j%2)*1.8,y,2,Math.PI/2,Math.PI*1.5);fill?c.fill():c.stroke()}}
 function blobs(c,cols,rng,x0,x1,y0,y1,n,r0,r1){for(let i=0;i<n;i++){c.fillStyle=cols[Math.floor(rng()*cols.length)];c.beginPath();c.ellipse(x0+rng()*(x1-x0),y0+rng()*(y1-y0),r0+rng()*(r1-r0),(r0+rng()*(r1-r0))*.7,rng()*3,0,Math.PI*2);c.fill()}}
-function finFx(c,P,rng){if(P.fx==='koi')blobs(c,['#e23b2e','#e23b2e','#1b1b20'],rng,-70,-16,-45,45,9,4,10);else if(P.fx==='galaxy'){blobs(c,['#2c2e7a','#e8e8f0'],rng,-70,-16,-45,45,7,3,8);dots(c,rng,-70,-16,-45,45,30)}else if(P.fx==='marble')blobs(c,['#d23a4a','#1b1b22','#2a4fb0'],rng,-70,-16,-45,45,9,4,11);else if(P.fx==='patch')blobs(c,['#f6f0e6','#16161a'],rng,-70,-16,-45,45,6,4,9)}
+function finFx(c,P,rng){if(P.fx==='alien'){dots(c,rng,-70,-16,-45,45,24)}else if(P.fx==='koi')blobs(c,P.cols||['#e23b2e','#e23b2e','#1b1b20'],rng,-70,-16,-45,45,9,4,10);else if(P.fx==='galaxy'){blobs(c,['#2c2e7a','#e8e8f0'],rng,-70,-16,-45,45,7,3,8);dots(c,rng,-70,-16,-45,45,30)}else if(P.fx==='marble')blobs(c,P.cols||['#d23a4a','#1b1b22','#2a4fb0'],rng,-70,-16,-45,45,9,4,11);else if(P.fx==='patch')blobs(c,['#f6f0e6','#16161a'],rng,-70,-16,-45,45,6,4,9)}
 function dots(c,rng,x0,x1,y0,y1,n){c.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<n;i++){c.beginPath();c.arc(x0+rng()*(x1-x0),y0+rng()*(y1-y0),.5+rng()*.9,0,Math.PI*2);c.fill()}}
-function bodyFx(c,P,rng){const f=P.fx;
+function bodyFx(c,P,rng){const f=P.fx;if(f==='mask'){scales(c,'rgba(40,0,0,.3)',0);c.fillStyle='rgba(18,8,14,.88)';c.beginPath();c.ellipse(27,0,11,12,0,0,7);c.fill();scales(c,'rgba(90,140,255,.35)',0,16);return}if(f==='alien'){scales(c,'rgba(110,230,190,.55)',1,-20);dots(c,rng,-22,30,-10,10,18);return}
  if(f==='scale'){scales(c,'rgba(120,70,0,.45)',0)}
  else if(f==='metal'){const g=c.createLinearGradient(-22,-10,30,10);g.addColorStop(0,'rgba(150,230,255,.35)');g.addColorStop(.5,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(140,255,200,.35)');c.fillStyle=g;c.fillRect(-30,-12,64,24);scales(c,'rgba(255,240,200,.35)',0)}
  else if(f==='sheen'){scales(c,'rgba(150,180,255,.45)',0)}
- else if(f==='marble')blobs(c,['#d23a4a','#1b1b22','#2a4fb0'],rng,-22,30,-10,10,8,2,5);
+ else if(f==='marble')blobs(c,P.cols||['#d23a4a','#1b1b22','#2a4fb0'],rng,-22,30,-10,10,8,2,5);
  else if(f==='patch')blobs(c,['#f6f0e6','#16161a'],rng,-22,26,-10,10,5,3,5);
- else if(f==='koi')blobs(c,['#e23b2e','#e23b2e','#e23b2e','#1b1b20'],rng,-22,26,-10,10,7,2.5,6);
+ else if(f==='koi')blobs(c,P.cols||['#e23b2e','#e23b2e','#e23b2e','#1b1b20'],rng,-22,26,-10,10,7,2.5,6);
  else if(f==='samurai')scales(c,'rgba(205,214,224,.85)',1,-8);
  else if(f==='galaxy'){blobs(c,['#e0413b','#3a5fd9'],rng,-22,26,-10,10,6,2,5);dots(c,rng,-22,30,-10,10,26)}
  else if(f==='dragon')scales(c,'rgba(238,236,242,.82)',1,-20)}
@@ -231,16 +246,16 @@ function drawFish(c,f,t,o={}){
  const fs=(fem?.55:1)*(f.sick?.82:1)*(.8+.2*f.hp/100)*(f.age<ADULT?.75:1);
  const R=T.R*fs*(1+fl*.18),sp=T.sp*(1+fl*.2)*Math.PI/180,dr=(T.dr||0)*Math.PI/180*(1-fl*.6);
  const rng=mul(f.seed);c.save();c.lineJoin='round';c.lineCap='round';
- const fg=c.createRadialGradient(-18,0,3,-18,0,R+8);fg.addColorStop(0,P.body);fg.addColorStop(.45,P.fin);fg.addColorStop(1,P.edge);
+ const fg=c.createRadialGradient(-18,0,3,-18,0,R+8);fg.addColorStop(0,P.body);fg.addColorStop(.45,P.fin);if(P.band){fg.addColorStop(.64,P.fin);fg.addColorStop(.68,P.edge)}fg.addColorStop(1,P.edge);
  const tp=new Path2D(),pts=[],N=60;
  for(let i=0;i<=N;i++){const u=-1+2*i/N,a=u*sp,r=R*T.r(u)*(1+Math.sin(t*5+u*3)*.04*sw),an=Math.PI+a+dr+Math.sin(t*6-u)*.07*sw;pts.push([-17+Math.cos(an)*r,Math.sin(an)*r])}
  tp.moveTo(-15,6);pts.forEach(p=>tp.lineTo(p[0],p[1]));tp.lineTo(-15,-6);tp.closePath();
- c.globalAlpha=.94;c.fillStyle=fg;c.fill(tp);
+ c.globalAlpha=P.alpha||.94;c.fillStyle=fg;c.fill(tp);
  c.save();c.clip(tp);finFx(c,P,rng);const fh=c.createRadialGradient(-17,0,2,-17,0,R*.8);fh.addColorStop(0,'rgba(255,255,255,.24)');fh.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=fh;c.fillRect(-90,-70,80,140);c.lineWidth=.45;for(let i=1;i<N;i+=2){c.strokeStyle=i%4===1?'rgba(0,0,0,.15)':'rgba(255,255,255,.13)';c.beginPath();c.moveTo(-15,0);c.lineTo(pts[i][0],pts[i][1]);c.stroke()}c.restore();
  const H=T.dor*fs*(1+fl*.35)+Math.sin(t*5)*1.2*sw,Aa=T.an*fs*(1+fl*.3)+Math.sin(t*5+1)*1.2*sw;
  const dp=new Path2D();dp.moveTo(6,-9);dp.quadraticCurveTo(-2,-10-H*1.15,-20-H*.45,-7-H*.75);dp.quadraticCurveTo(-21,-9,-16,-7);dp.closePath();
  const ap=new Path2D();ap.moveTo(12,7);ap.quadraticCurveTo(2,9+Aa*1.1,-19-Aa*.35,6+Aa);ap.quadraticCurveTo(-21,8,-16,6);ap.closePath();
- c.fillStyle=fg;c.fill(dp);c.fill(ap);c.save();c.clip(dp);finFx(c,P,rng);c.restore();
+ c.globalAlpha=P.alpha||1;c.fillStyle=fg;c.fill(dp);c.fill(ap);c.globalAlpha=1;c.save();c.clip(dp);finFx(c,P,rng);c.restore();
  c.strokeStyle=P.edge;c.globalAlpha=.55;c.lineWidth=.9;c.stroke(tp);c.stroke(dp);c.stroke(ap);
  c.globalAlpha=.92;c.strokeStyle=P.fin;c.lineWidth=2.4;c.beginPath();c.moveTo(13,8);c.quadraticCurveTo(12,14,9+Math.sin(t*4)*2*sw,8+15*fs);c.stroke();
  c.globalAlpha=1;
